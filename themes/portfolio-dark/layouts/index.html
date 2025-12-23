@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="hero">
+    <div class="container">
+        <h1>Portfolio IoT & Embedded</h1>
+        <p class="lead">Projekty z zakresu Internetu Rzeczy i Systemów Wbudowanych</p>
+    </div>
+</section>
+
+<section class="projects-preview">
+    <div class="container">
+        <h2>Najnowsze Projekty</h2>
+        <div class="projects-grid">
+            {{ range first 6 (where .Site.RegularPages "Type" "projects") }}
+            <article class="project-card">
+                <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                <p class="project-summary">{{ .Summary }}</p>
+                <div class="project-meta">
+                    {{ range .Params.tags }}
+                    <span class="tag">{{ . }}</span>
+                    {{ end }}
+                </div>
+            </article>
+            {{ end }}
+        </div>
+        <a href="{{ "projects/" | relURL }}" class="btn">Zobacz wszystkie projekty</a>
+    </div>
+</section>
+{{ end }}

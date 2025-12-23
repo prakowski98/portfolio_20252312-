@@ -1,0 +1,21 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<article class="single-content">
+    <div class="container">
+        <header class="article-header">
+            <h1>{{ .Title }}</h1>
+            {{ if .Params.tags }}
+            <div class="tags">
+                {{ range .Params.tags }}
+                <span class="tag">{{ . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+        </header>
+        <div class="article-body">
+            {{ .Content }}
+        </div>
+    </div>
+</article>
+{{ end }}

@@ -1,0 +1,22 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<section class="list-page">
+    <div class="container">
+        <h1>{{ .Title }}</h1>
+        <div class="projects-grid">
+            {{ range .Pages }}
+            <article class="project-card">
+                <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+                <p class="project-summary">{{ .Summary }}</p>
+                <div class="project-meta">
+                    {{ range .Params.tags }}
+                    <span class="tag">{{ . }}</span>
+                    {{ end }}
+                </div>
+            </article>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
